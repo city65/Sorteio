@@ -3,65 +3,134 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
 <title>Sorteio Dev 10</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#080d1b;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ margin:0;
+ background:radial-gradient(circle at top,#172c50,#080d1b 65%);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ min-height:100vh;
 }
+
 header{padding:35px 15px 15px}
-.logo{font-size:30px;font-weight:900;color:#38bdf8}
-header p{color:#9aaccb}
+
+.logo{
+ font-size:30px;
+ font-weight:900;
+ color:#38bdf8;
+ letter-spacing:1px;
+}
+
+header p{color:#aabbd5}
+
 main{
- width:92%;max-width:470px;margin:20px auto;
- padding:23px;background:#111c31;
- border:1px solid #29446d;border-radius:20px;
+ width:92%;
+ max-width:470px;
+ margin:20px auto;
+ padding:23px;
+ background:#111c31;
+ border:1px solid #29446d;
+ border-radius:20px;
  box-shadow:0 10px 40px #0008;
 }
+
 input{
- width:100%;padding:15px;margin:9px 0;
- background:#091426;color:white;
- border:1px solid #345078;border-radius:10px;
- font-size:16px;outline:none;
+ width:100%;
+ padding:15px;
+ margin:12px 0;
+ background:#091426;
+ color:white;
+ border:1px solid #345078;
+ border-radius:10px;
+ font-size:16px;
 }
+
 button{
- width:100%;padding:16px;margin-top:12px;
- border:0;border-radius:10px;
+ width:100%;
+ padding:16px;
+ margin-top:12px;
+ border:0;
+ border-radius:10px;
  background:linear-gradient(90deg,#087cf0,#16c5ff);
- color:white;font-size:16px;font-weight:bold;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
  cursor:pointer;
 }
+
 button:disabled{opacity:.5;cursor:not-allowed}
+
 .numbers{
- display:grid;grid-template-columns:repeat(5,1fr);
- gap:9px;margin:22px 0;
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:9px;
+ margin:22px 0;
 }
+
 .number{
- padding:15px 0;background:#243653;
- border:1px solid #496284;border-radius:10px;
- font-size:21px;font-weight:bold;
+ padding:15px 0;
+ background:#243653;
+ border:1px solid #496284;
+ border-radius:10px;
+ font-size:21px;
+ font-weight:bold;
 }
-.number.winner{background:#087d58;color:#fff}
+
+.number.winner{
+ background:linear-gradient(135deg,#087d58,#12bd88);
+ border-color:#46e8b0;
+}
+
 .result{
- background:#1b2941;border-radius:13px;
- padding:20px;margin-top:18px;min-height:90px;
+ background:#1b2941;
+ border-radius:13px;
+ padding:20px;
+ margin-top:18px;
+ min-height:90px;
+ line-height:1.5;
 }
+
 .success{color:#42efae;font-size:23px;font-weight:bold}
 .failure{color:#ffbd77;font-size:22px;font-weight:bold}
+
 .prize{
- margin-top:22px;text-align:left;
- background:#192746;padding:18px;
- border-radius:13px;border:1px solid #365c93;
+ margin-top:22px;
+ text-align:left;
+ background:#192746;
+ padding:18px;
+ border-radius:13px;
+ border:1px solid #365c93;
 }
+
 .prize h3{text-align:center;color:#53caff}
 .prize li{margin:12px 0;color:#dce8ff}
-.price{text-align:center;color:#38e9a4;font-size:25px;font-weight:bold}
+
+.price{
+ text-align:center;
+ color:#38e9a4;
+ font-size:25px;
+ font-weight:bold;
+}
+
 .whatsapp{background:#168b56}
-.small{font-size:12px;color:#91a1bd;line-height:1.5}
+
+.small{
+ font-size:12px;
+ color:#91a1bd;
+ line-height:1.6;
+}
+
+footer{padding:20px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -70,44 +139,55 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </header>
 
 <main>
- <h2>🎁 Concorra ao curso completo!</h2>
- <p>Cadastre-se e descubra seu número da sorte.</p>
 
- <input id="name" placeholder="Digite seu nome completo" maxlength="70">
+<h2>🎁 Uma oportunidade especial!</h2>
 
- <button id="draw" onclick="participate()">
+<p>Cadastre seu nome e descubra seu número da sorte.</p>
+
+<input
+ id="name"
+ type="text"
+ placeholder="Digite seu nome completo"
+ maxlength="70"
+ autocomplete="name"
+>
+
+<button id="draw" type="button">
  🎲 PARTICIPAR DO SORTEIO
- </button>
+</button>
 
- <div class="numbers" id="numbers"></div>
+<div class="numbers" id="numbers"></div>
 
- <div class="result" id="result">
+<div class="result" id="result" aria-live="polite">
  Seu resultado aparecerá aqui!
- </div>
+</div>
 
- <div class="prize">
-  <h3>🏆 PRÊMIO COMPLETO</h3>
-  <ul>
-   <li>💻 Programação do zero</li>
-   <li>🎮 Criação e desenvolvimento de jogos</li>
-   <li>🌐 Desenvolvimento de sites</li>
-   <li>🎨 Melhorias gráficas para jogos</li>
-   <li>🧊 Modelagem 3D</li>
-   <li>🏗️ Cenários, objetos e personagens</li>
-   <li>🚀 Desenvolvimento de projetos completos</li>
-  </ul>
-  <div class="price">R$ 0,00</div>
-  <p style="text-align:center">TOTALMENTE GRATUITO</p>
- </div>
+<div class="prize">
+ <h3>🏆 PRÊMIO ESPECIAL</h3>
 
- <button class="whatsapp" onclick="contact()">
+ <ul>
+  <li>💻 Programação do zero</li>
+  <li>🎮 Criação e desenvolvimento de jogos</li>
+  <li>🌐 Desenvolvimento de sites</li>
+  <li>🎨 Melhorias gráficas para jogos</li>
+  <li>🧊 Modelagem 3D</li>
+  <li>🏗️ Cenários, objetos e personagens</li>
+  <li>🚀 Desenvolvimento de projetos completos</li>
+ </ul>
+
+ <div class="price">R$ 0,00</div>
+ <p style="text-align:center">100% GRATUITO PARA OS GANHADORES</p>
+</div>
+
+<button class="whatsapp" id="contact" type="button">
  📱 FALAR COM O ORGANIZADOR
- </button>
+</button>
 
- <p class="small">
- Cada navegador poderá registrar uma participação nesta versão.
- O resultado fica salvo neste dispositivo.
- </p>
+<p class="small">
+ Uma participação por navegador.
+ A participação fica registrada neste dispositivo.
+</p>
+
 </main>
 
 <footer class="small">
@@ -115,113 +195,184 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </footer>
 
 <script>
-const KEY="sorteio_dev10_participacao";
+"use strict";
 
-const winning=[4,6];
+const STORAGE_KEY = "sorteio_dev10_participacao_v2";
+const WINNERS = [4, 6];
 
-function render(){
- const box=document.getElementById("numbers");
- box.innerHTML="";
- for(let i=1;i<=10;i++){
-  const d=document.createElement("div");
-  d.className="number";
-  d.textContent=i;
-  if(winning.includes(i))d.classList.add("winner");
-  box.appendChild(d);
+const nameInput = document.getElementById("name");
+const drawButton = document.getElementById("draw");
+const resultBox = document.getElementById("result");
+const numbersBox = document.getElementById("numbers");
+
+let drawing = false;
+
+function renderNumbers(){
+ numbersBox.innerHTML = "";
+
+ for(let n=1; n<=10; n++){
+  const item = document.createElement("div");
+  item.className = "number";
+  item.textContent = n;
+
+  if(WINNERS.includes(n)){
+   item.classList.add("winner");
+   item.title = "Número premiado";
+  }
+
+  numbersBox.appendChild(item);
  }
 }
 
-function showPrevious(){
- const old=localStorage.getItem(KEY);
- if(!old)return;
+function getParticipation(){
+ try{
+  const saved = localStorage.getItem(STORAGE_KEY);
 
- const data=JSON.parse(old);
- document.getElementById("name").value=data.name;
- document.getElementById("name").disabled=true;
- document.getElementById("draw").disabled=true;
- document.getElementById("draw").textContent="PARTICIPAÇÃO JÁ REALIZADA";
+  if(!saved) return null;
 
- const result=document.getElementById("result");
+  const data = JSON.parse(saved);
 
- if(winning.includes(data.number)){
-  result.innerHTML=
-  '<div class="success">🏆 VOCÊ GANHOU!</div>'+
-  '<p>Seu número foi '+data.number+'.</p>'+
-  '<p>Entre em contato para receber as informações do prêmio.</p>';
- }else{
-  result.innerHTML=
-  '<div class="failure">Seu número: '+data.number+'</div>'+
-  '<p>Obrigado por participar!</p>'+
-  '<p>Este navegador já realizou sua participação.</p>';
+  if(
+   !data ||
+   typeof data.name !== "string" ||
+   !Number.isInteger(data.number) ||
+   data.number < 1 ||
+   data.number > 10
+  ){
+   return null;
+  }
+
+  return data;
+ }catch(error){
+  console.error("Erro ao recuperar participação:",error);
+  return null;
  }
+}
+
+function saveParticipation(data){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  return true;
+ }catch(error){
+  console.error("Erro ao salvar:",error);
+  return false;
+ }
+}
+
+function displayResult(data, previous=false){
+ nameInput.value = data.name;
+ nameInput.disabled = true;
+
+ drawButton.disabled = true;
+ drawButton.textContent = "PARTICIPAÇÃO JÁ REALIZADA";
+
+ if(WINNERS.includes(data.number)){
+  resultBox.innerHTML = `
+   <div class="success">🏆 PARABÉNS! VOCÊ GANHOU!</div>
+   <p>Seu número foi ${data.number}.</p>
+   <p>Você conquistou o curso completo gratuito!</p>
+   <p>Entre em contato com o organizador.</p>
+  `;
+ }else{
+  resultBox.innerHTML = `
+   <div class="failure">Número ${data.number}</div>
+   <p>Obrigado por participar, ${escapeHTML(data.name)}!</p>
+   <p>Este número não é premiado.</p>
+   <p>Esta participação já foi registrada.</p>
+  `;
+ }
+
+ if(previous){
+  resultBox.insertAdjacentHTML(
+   "beforeend",
+   '<p class="small">Participação anterior recuperada neste dispositivo.</p>'
+  );
+ }
+}
+
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
 }
 
 function participate(){
- const name=document.getElementById("name").value.trim();
 
- if(name.length<2){
+ if(drawing) return;
+
+ const previous = getParticipation();
+
+ if(previous){
+  displayResult(previous,true);
+  return;
+ }
+
+ const name = nameInput.value.trim();
+
+ if(name.length < 2){
   alert("Digite seu nome para participar.");
+  nameInput.focus();
   return;
  }
 
- if(localStorage.getItem(KEY)){
-  alert("Este navegador já participou!");
-  showPrevious();
-  return;
- }
+ drawing = true;
+ drawButton.disabled = true;
+ drawButton.textContent = "🎲 SORTEANDO...";
 
- const button=document.getElementById("draw");
- button.disabled=true;
- button.textContent="SORTEANDO...";
+ resultBox.textContent = "Estamos preparando seu resultado...";
 
  setTimeout(()=>{
-  const number=Math.floor(Math.random()*10)+1;
 
-  const data={
+  const number = Math.floor(Math.random()*10)+1;
+
+  const data = {
    name:name,
    number:number,
    date:new Date().toISOString()
   };
 
-  localStorage.setItem(KEY,JSON.stringify(data));
-
-  document.getElementById("name").disabled=true;
-  button.textContent="PARTICIPAÇÃO REALIZADA";
-
-  const result=document.getElementById("result");
-
-  if(winning.includes(number)){
-   result.innerHTML=
-   '<div class="success">🎉 VOCÊ GANHOU!</div>'+
-   '<p>Parabéns, '+escapeHTML(name)+'!</p>'+
-   '<p>Seu número premiado foi '+number+'!</p>'+
-   '<p>Você ganhou o curso completo gratuito!</p>';
-  }else{
-   result.innerHTML=
-   '<div class="failure">Número '+number+'</div>'+
-   '<p>Obrigado por participar, '+escapeHTML(name)+'!</p>'+
-   '<p>Este número não está entre os premiados.</p>';
+  if(!saveParticipation(data)){
+   drawing = false;
+   drawButton.disabled = false;
+   drawButton.textContent = "TENTAR NOVAMENTE";
+   resultBox.textContent =
+    "Não foi possível salvar sua participação. Verifique o armazenamento do navegador.";
+   return;
   }
- },1500);
-}
 
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
- }[c]));
+  drawing = false;
+  displayResult(data);
+
+ },1200);
 }
 
 function contact(){
- window.open(
-  "https://wa.me/5566992663303?text="+
-  encodeURIComponent("Olá! Participei do Sorteio Dev 10 e gostaria de falar sobre o curso."),
-  "_blank"
- );
+ const message =
+ "Olá! Gostaria de saber mais sobre o Sorteio Dev 10.";
+
+ const url =
+ "https://wa.me/5566992663303?text="+
+ encodeURIComponent(message);
+
+ window.open(url,"_blank","noopener,noreferrer");
 }
 
-render();
-showPrevious();
+drawButton.addEventListener("click",participate);
+document.getElementById("contact").addEventListener("click",contact);
+
+renderNumbers();
+
+const previous = getParticipation();
+
+if(previous){
+ displayResult(previous,true);
+}
 </script>
+
 </body>
 </html>
+
