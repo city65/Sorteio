@@ -202,7 +202,7 @@ document.getElementById("form").addEventListener("submit",function(e){
     "E-mail: "+encodeURIComponent(email)+"%0A"+
     "Área de interesse: "+encodeURIComponent(area);
 
-  if(telefone==="SEU_NUMERO_AQUI"){
+  if(telefone==="66992663303"){
     alert("Configure o número de WhatsApp no código antes de publicar.");
     return;
   }
