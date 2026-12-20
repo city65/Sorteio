@@ -3,376 +3,213 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d1b">
-<title>Sorteio Dev 10</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorteio Dev 10 | Curso Gratuito</title>
 <style>
-*{box-sizing:border-box}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;
- background:radial-gradient(circle at top,#172c50,#080d1b 65%);
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
- min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:#080b14;
+  color:#fff;
+  min-height:100vh;
 }
-
-header{padding:35px 15px 15px}
-
-.logo{
- font-size:30px;
- font-weight:900;
- color:#38bdf8;
- letter-spacing:1px;
+header{
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #20283a;
 }
-
-header p{color:#aabbd5}
-
-main{
- width:92%;
- max-width:470px;
- margin:20px auto;
- padding:23px;
- background:#111c31;
- border:1px solid #29446d;
- border-radius:20px;
- box-shadow:0 10px 40px #0008;
+.logo{font-size:21px;font-weight:bold;color:#8b72ff}
+.tag{color:#9ca8bd;font-size:13px}
+.hero{
+  text-align:center;
+  padding:75px 20px 45px;
+  background:radial-gradient(ellipse at top,#24205a 0%,#080b14 70%);
 }
-
-input{
- width:100%;
- padding:15px;
- margin:12px 0;
- background:#091426;
- color:white;
- border:1px solid #345078;
- border-radius:10px;
- font-size:16px;
+.hero h1{font-size:clamp(32px,7vw,58px);margin-bottom:18px}
+.hero h1 span{color:#947cff}
+.hero p{
+  max-width:650px;margin:auto;
+  color:#b7c0d2;line-height:1.7;
 }
-
+.free{
+  display:inline-block;margin-bottom:20px;
+  padding:9px 16px;border-radius:30px;
+  background:#173b32;color:#72f0ba;font-weight:bold;
+}
+.container{max-width:1000px;margin:auto;padding:30px 18px}
+.section-title{text-align:center;margin:30px 0}
+.section-title p{color:#9ca8bd;margin-top:10px}
+.courses{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+.course{
+  padding:23px;border:1px solid #273149;
+  border-radius:15px;background:#111827;
+}
+.course .emoji{font-size:30px}
+.course h3{margin:14px 0 9px}
+.course p{color:#aab5c8;line-height:1.5;font-size:14px}
+.registration{
+  max-width:570px;margin:55px auto;
+  padding:27px;background:#111827;
+  border:1px solid #303b56;border-radius:18px;
+}
+.registration h2{text-align:center;margin-bottom:10px}
+.registration>p{text-align:center;color:#aab5c8;margin-bottom:22px}
+label{display:block;margin:15px 0 7px;color:#dce3f0}
+input,select{
+  width:100%;padding:14px;border-radius:9px;
+  border:1px solid #34415c;background:#080e1b;
+  color:white;font-size:15px;
+}
 button{
- width:100%;
- padding:16px;
- margin-top:12px;
- border:0;
- border-radius:10px;
- background:linear-gradient(90deg,#087cf0,#16c5ff);
- color:white;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
+  width:100%;padding:15px;margin-top:22px;
+  border:0;border-radius:9px;background:#7957ff;
+  color:white;font-size:16px;font-weight:bold;cursor:pointer;
 }
-
-button:disabled{opacity:.5;cursor:not-allowed}
-
-.numbers{
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:9px;
- margin:22px 0;
+button:hover{background:#9278ff}
+.notice{
+  color:#8e9bb2;font-size:12px;
+  text-align:center;line-height:1.5;margin-top:15px;
 }
-
-.number{
- padding:15px 0;
- background:#243653;
- border:1px solid #496284;
- border-radius:10px;
- font-size:21px;
- font-weight:bold;
+footer{
+  text-align:center;padding:28px;color:#78859c;
+  border-top:1px solid #20283a;font-size:13px;
 }
-
-.number.winner{
- background:linear-gradient(135deg,#087d58,#12bd88);
- border-color:#46e8b0;
-}
-
-.result{
- background:#1b2941;
- border-radius:13px;
- padding:20px;
- margin-top:18px;
- min-height:90px;
- line-height:1.5;
-}
-
-.success{color:#42efae;font-size:23px;font-weight:bold}
-.failure{color:#ffbd77;font-size:22px;font-weight:bold}
-
-.prize{
- margin-top:22px;
- text-align:left;
- background:#192746;
- padding:18px;
- border-radius:13px;
- border:1px solid #365c93;
-}
-
-.prize h3{text-align:center;color:#53caff}
-.prize li{margin:12px 0;color:#dce8ff}
-
-.price{
- text-align:center;
- color:#38e9a4;
- font-size:25px;
- font-weight:bold;
-}
-
-.whatsapp{background:#168b56}
-
-.small{
- font-size:12px;
- color:#91a1bd;
- line-height:1.6;
-}
-
-footer{padding:20px}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">⚡ SORTEIO DEV 10</div>
- <p>Uma oportunidade para aprender e criar!</p>
+  <div class="logo">SORTEIO DEV 10</div>
+  <div class="tag">Educação gratuita</div>
 </header>
 
-<main>
+<section class="hero">
+  <div class="free">✦ 100% GRATUITO</div>
+  <h1>Aprenda. Crie.<br><span>Desenvolva.</span></h1>
+  <p>
+    Comece sua jornada no mundo da tecnologia.
+    Aprenda programação, desenvolvimento de jogos,
+    criação de sites, design e muito mais.
+  </p>
+</section>
 
-<h2>🎁 Uma oportunidade especial!</h2>
+<main class="container">
+  <div class="section-title">
+    <h2>O que você poderá aprender?</h2>
+    <p>Conheça as áreas disponíveis no curso.</p>
+  </div>
 
-<p>Cadastre seu nome e descubra seu número da sorte.</p>
+  <div class="courses">
+    <article class="course">
+      <div class="emoji">💻</div>
+      <h3>Programação</h3>
+      <p>Lógica, algoritmos e fundamentos para começar a programar.</p>
+    </article>
 
-<input
- id="name"
- type="text"
- placeholder="Digite seu nome completo"
- maxlength="70"
- autocomplete="name"
->
+    <article class="course">
+      <div class="emoji">🎮</div>
+      <h3>Desenvolvimento de jogos</h3>
+      <p>Aprenda conceitos de criação de jogos e suas mecânicas.</p>
+    </article>
 
-<button id="draw" type="button">
- 🎲 PARTICIPAR DO SORTEIO
-</button>
+    <article class="course">
+      <div class="emoji">🌐</div>
+      <h3>Criação de sites</h3>
+      <p>Conheça HTML, CSS e JavaScript para construir páginas.</p>
+    </article>
 
-<div class="numbers" id="numbers"></div>
+    <article class="course">
+      <div class="emoji">🎨</div>
+      <h3>Design gráfico</h3>
+      <p>Explore identidade visual, interfaces e composição.</p>
+    </article>
 
-<div class="result" id="result" aria-live="polite">
- Seu resultado aparecerá aqui!
-</div>
+    <article class="course">
+      <div class="emoji">🧊</div>
+      <h3>Modelagem 3D</h3>
+      <p>Conheça objetos, cenários e fundamentos de modelagem.</p>
+    </article>
 
-<div class="prize">
- <h3>🏆 PRÊMIO ESPECIAL</h3>
+    <article class="course">
+      <div class="emoji">🚀</div>
+      <h3>Projetos práticos</h3>
+      <p>Use o conhecimento para desenvolver seus próprios projetos.</p>
+    </article>
+  </div>
 
- <ul>
-  <li>💻 Programação do zero</li>
-  <li>🎮 Criação e desenvolvimento de jogos</li>
-  <li>🌐 Desenvolvimento de sites</li>
-  <li>🎨 Melhorias gráficas para jogos</li>
-  <li>🧊 Modelagem 3D</li>
-  <li>🏗️ Cenários, objetos e personagens</li>
-  <li>🚀 Desenvolvimento de projetos completos</li>
- </ul>
+  <section class="registration">
+    <h2>Inscreva-se gratuitamente</h2>
+    <p>Preencha os dados para demonstrar seu interesse.</p>
 
- <div class="price">R$ 0,00</div>
- <p style="text-align:center">100% GRATUITO PARA OS GANHADORES</p>
-</div>
+    <form id="form">
+      <label for="nome">Seu nome</label>
+      <input id="nome" required maxlength="70" placeholder="Digite seu nome">
 
-<button class="whatsapp" id="contact" type="button">
- 📱 FALAR COM O ORGANIZADOR
-</button>
+      <label for="email">Seu e-mail</label>
+      <input id="email" type="email" required placeholder="voce@email.com">
 
-<p class="small">
- Uma participação por navegador.
- A participação fica registrada neste dispositivo.
-</p>
+      <label for="area">Área de maior interesse</label>
+      <select id="area" required>
+        <option value="">Selecione uma área</option>
+        <option>Programação</option>
+        <option>Desenvolvimento de jogos</option>
+        <option>Criação de sites</option>
+        <option>Design gráfico</option>
+        <option>Modelagem 3D</option>
+        <option>Todas as áreas</option>
+      </select>
 
+      <button type="submit">Enviar interesse na inscrição</button>
+    </form>
+
+    <p class="notice">
+      A inscrição é gratuita. O envio abre uma conversa no WhatsApp
+      para confirmar o interesse. Não há sorteio nem garantia automática
+      de vaga. Consulte as informações de seleção e disponibilidade.
+    </p>
+  </section>
 </main>
 
-<footer class="small">
- SORTEIO DEV 10 © 2026
+<footer>
+  © 2026 Sorteio Dev 10 | Projeto de educação gratuita
 </footer>
 
 <script>
-"use strict";
+document.getElementById("form").addEventListener("submit",function(e){
+  e.preventDefault();
 
-const STORAGE_KEY = "sorteio_dev10_participacao_v2";
-const WINNERS = [4, 6];
+  const nome=document.getElementById("nome").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const area=document.getElementById("area").value;
 
-const nameInput = document.getElementById("name");
-const drawButton = document.getElementById("draw");
-const resultBox = document.getElementById("result");
-const numbersBox = document.getElementById("numbers");
-
-let drawing = false;
-
-function renderNumbers(){
- numbersBox.innerHTML = "";
-
- for(let n=1; n<=10; n++){
-  const item = document.createElement("div");
-  item.className = "number";
-  item.textContent = n;
-
-  if(WINNERS.includes(n)){
-   item.classList.add("winner");
-   item.title = "Número premiado";
+  if(!nome || !email || !area){
+    alert("Preencha todos os campos.");
+    return;
   }
 
-  numbersBox.appendChild(item);
- }
-}
+  // Substitua pelo número de WhatsApp responsável,
+  // incluindo código do país e DDD, somente números.
+  const telefone="SEU_NUMERO_AQUI";
 
-function getParticipation(){
- try{
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const mensagem=
+    "Olá! Tenho interesse no curso gratuito Sorteio Dev 10.%0A"+
+    "Nome: "+encodeURIComponent(nome)+"%0A"+
+    "E-mail: "+encodeURIComponent(email)+"%0A"+
+    "Área de interesse: "+encodeURIComponent(area);
 
-  if(!saved) return null;
-
-  const data = JSON.parse(saved);
-
-  if(
-   !data ||
-   typeof data.name !== "string" ||
-   !Number.isInteger(data.number) ||
-   data.number < 1 ||
-   data.number > 10
-  ){
-   return null;
+  if(telefone==="SEU_NUMERO_AQUI"){
+    alert("Configure o número de WhatsApp no código antes de publicar.");
+    return;
   }
 
-  return data;
- }catch(error){
-  console.error("Erro ao recuperar participação:",error);
-  return null;
- }
-}
-
-function saveParticipation(data){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-  return true;
- }catch(error){
-  console.error("Erro ao salvar:",error);
-  return false;
- }
-}
-
-function displayResult(data, previous=false){
- nameInput.value = data.name;
- nameInput.disabled = true;
-
- drawButton.disabled = true;
- drawButton.textContent = "PARTICIPAÇÃO JÁ REALIZADA";
-
- if(WINNERS.includes(data.number)){
-  resultBox.innerHTML = `
-   <div class="success">🏆 PARABÉNS! VOCÊ GANHOU!</div>
-   <p>Seu número foi ${data.number}.</p>
-   <p>Você conquistou o curso completo gratuito!</p>
-   <p>Entre em contato com o organizador.</p>
-  `;
- }else{
-  resultBox.innerHTML = `
-   <div class="failure">Número ${data.number}</div>
-   <p>Obrigado por participar, ${escapeHTML(data.name)}!</p>
-   <p>Este número não é premiado.</p>
-   <p>Esta participação já foi registrada.</p>
-  `;
- }
-
- if(previous){
-  resultBox.insertAdjacentHTML(
-   "beforeend",
-   '<p class="small">Participação anterior recuperada neste dispositivo.</p>'
-  );
- }
-}
-
-function escapeHTML(value){
- return value.replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[char]));
-}
-
-function participate(){
-
- if(drawing) return;
-
- const previous = getParticipation();
-
- if(previous){
-  displayResult(previous,true);
-  return;
- }
-
- const name = nameInput.value.trim();
-
- if(name.length < 2){
-  alert("Digite seu nome para participar.");
-  nameInput.focus();
-  return;
- }
-
- drawing = true;
- drawButton.disabled = true;
- drawButton.textContent = "🎲 SORTEANDO...";
-
- resultBox.textContent = "Estamos preparando seu resultado...";
-
- setTimeout(()=>{
-
-  const number = Math.floor(Math.random()*10)+1;
-
-  const data = {
-   name:name,
-   number:number,
-   date:new Date().toISOString()
-  };
-
-  if(!saveParticipation(data)){
-   drawing = false;
-   drawButton.disabled = false;
-   drawButton.textContent = "TENTAR NOVAMENTE";
-   resultBox.textContent =
-    "Não foi possível salvar sua participação. Verifique o armazenamento do navegador.";
-   return;
-  }
-
-  drawing = false;
-  displayResult(data);
-
- },1200);
-}
-
-function contact(){
- const message =
- "Olá! Gostaria de saber mais sobre o Sorteio Dev 10.";
-
- const url =
- "https://wa.me/5566992663303?text="+
- encodeURIComponent(message);
-
- window.open(url,"_blank","noopener,noreferrer");
-}
-
-drawButton.addEventListener("click",participate);
-document.getElementById("contact").addEventListener("click",contact);
-
-renderNumbers();
-
-const previous = getParticipation();
-
-if(previous){
- displayResult(previous,true);
-}
+  window.open("https://wa.me/"+telefone+"?text="+mensagem,"_blank");
+});
 </script>
 
 </body>
 </html>
-
