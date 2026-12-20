@@ -1,0 +1,381 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="Conheça o curso gratuito Sorteio Dev 10 e comece a aprender tecnologia.">
+<title>Sorteio Dev 10 | Curso Gratuito</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080b14;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #20283a;
+  background: #0c1020;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: #9b85ff;
+}
+
+.tag {
+  color: #9ca8bd;
+  font-size: 13px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px 55px;
+  background: radial-gradient(ellipse at top, #24205a, #080b14 75%);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 7vw, 58px);
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #947cff;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #b7c0d2;
+  line-height: 1.7;
+}
+
+.free {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 9px 16px;
+  border-radius: 30px;
+  background: #173b32;
+  color: #72f0ba;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 18px;
+}
+
+.section-title {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.section-title p {
+  color: #9ca8bd;
+  margin-top: 10px;
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 15px;
+}
+
+.course {
+  padding: 23px;
+  border: 1px solid #273149;
+  border-radius: 15px;
+  background: #111827;
+  transition: .2s;
+}
+
+.course:hover {
+  border-color: #947cff;
+  transform: translateY(-3px);
+}
+
+.emoji {
+  font-size: 30px;
+}
+
+.course h3 {
+  margin: 14px 0 9px;
+}
+
+.course p {
+  color: #aab5c8;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.registration {
+  max-width: 570px;
+  margin: 55px auto;
+  padding: 27px;
+  background: #111827;
+  border: 1px solid #303b56;
+  border-radius: 18px;
+}
+
+.registration h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.registration > p {
+  text-align: center;
+  color: #aab5c8;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #dce3f0;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #34415c;
+  background: #080e1b;
+  color: white;
+  font-size: 16px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #7957ff;
+  border-color: #7957ff;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 9px;
+  background: #7957ff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #9278ff;
+}
+
+.notice {
+  color: #8e9bb2;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 28px;
+  color: #78859c;
+  border-top: 1px solid #20283a;
+  font-size: 13px;
+}
+
+@media(max-width:480px) {
+  header {
+    padding: 18px 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .hero {
+    padding: 55px 18px;
+  }
+
+  .registration {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SORTEIO DEV 10</div>
+  <div class="tag">Educação gratuita</div>
+</header>
+
+<section class="hero">
+  <div class="free">✦ 100% GRATUITO</div>
+
+  <h1>
+    Aprenda. Crie.<br>
+    <span>Desenvolva.</span>
+  </h1>
+
+  <p>
+    Comece sua jornada no mundo da tecnologia.
+    Aprenda programação, desenvolvimento de jogos,
+    criação de sites, design e muito mais.
+  </p>
+</section>
+
+<main class="container">
+
+  <div class="section-title">
+    <h2>O que você poderá aprender?</h2>
+    <p>Conheça as áreas disponíveis no curso.</p>
+  </div>
+
+  <div class="courses">
+
+    <article class="course">
+      <div class="emoji">💻</div>
+      <h3>Programação</h3>
+      <p>Lógica, algoritmos e fundamentos para começar a programar.</p>
+    </article>
+
+    <article class="course">
+      <div class="emoji">🎮</div>
+      <h3>Desenvolvimento de jogos</h3>
+      <p>Aprenda conceitos de criação de jogos e suas mecânicas.</p>
+    </article>
+
+    <article class="course">
+      <div class="emoji">🌐</div>
+      <h3>Criação de sites</h3>
+      <p>Conheça HTML, CSS e JavaScript para construir páginas.</p>
+    </article>
+
+    <article class="course">
+      <div class="emoji">🎨</div>
+      <h3>Design gráfico</h3>
+      <p>Explore identidade visual, interfaces e composição.</p>
+    </article>
+
+    <article class="course">
+      <div class="emoji">🧊</div>
+      <h3>Modelagem 3D</h3>
+      <p>Conheça objetos, cenários e fundamentos de modelagem.</p>
+    </article>
+
+    <article class="course">
+      <div class="emoji">🚀</div>
+      <h3>Projetos práticos</h3>
+      <p>Use o conhecimento para desenvolver seus próprios projetos.</p>
+    </article>
+
+  </div>
+
+  <section class="registration">
+
+    <h2>Inscreva-se gratuitamente</h2>
+    <p>Preencha os dados para demonstrar seu interesse.</p>
+
+    <form id="form">
+
+      <label for="nome">Seu nome</label>
+      <input
+        id="nome"
+        type="text"
+        maxlength="70"
+        required
+        autocomplete="name"
+        placeholder="Digite seu nome"
+      >
+
+      <label for="email">Seu e-mail</label>
+      <input
+        id="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="voce@email.com"
+      >
+
+      <label for="area">Área de maior interesse</label>
+      <select id="area" required>
+        <option value="">Selecione uma área</option>
+        <option>Programação</option>
+        <option>Desenvolvimento de jogos</option>
+        <option>Criação de sites</option>
+        <option>Design gráfico</option>
+        <option>Modelagem 3D</option>
+        <option>Todas as áreas</option>
+      </select>
+
+      <button type="submit">
+        Enviar inscrição pelo WhatsApp
+      </button>
+
+    </form>
+
+    <p class="notice">
+      A inscrição é gratuita. O envio abre uma conversa
+      no WhatsApp para confirmar o interesse. A disponibilidade
+      de vagas será informada pelo responsável.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Sorteio Dev 10 | Projeto de educação gratuita
+</footer>
+
+<script>
+const form = document.getElementById("form");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const nome = document.getElementById("nome").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const area = document.getElementById("area").value;
+
+  if (!nome || !email || !area) {
+    alert("Preencha todos os campos.");
+    return;
+  }
+
+  const telefone = "5566992663303";
+
+  const mensagem =
+    "Olá! Tenho interesse no curso gratuito Sorteio Dev 10.\n\n" +
+    "Nome: " + nome + "\n" +
+    "E-mail: " + email + "\n" +
+    "Área de interesse: " + area;
+
+  const link =
+    "https://wa.me/" + telefone +
+    "?text=" + encodeURIComponent(mensagem);
+
+  window.open(link, "_blank");
+});
+</script>
+
+</body>
+</html>
